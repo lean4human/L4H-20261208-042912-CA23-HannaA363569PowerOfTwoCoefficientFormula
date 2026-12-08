@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At j = 0 the full summand is 1, including at m = 0.",
+      "clause": "positive-terms",
+      "conclusion": "The first sum contributes each polynomial summand in the specified degree.",
+      "definitions": "X represents x, C Complex.I represents the constant series i, and coeff m extracts the degree-m coefficient.",
+      "dependencies": "Mathlib formal power series, natural powers, and finite sums.",
+      "hypotheses": "The parameter is the complex imaginary unit and j is nonnegative.",
+      "nonvacuity": "The zero term is present for all m, and a(0) = 1 as in the original data.",
+      "quantifiers": "For each natural degree m, j ranges over nonnegative integer indices.",
+      "scope_and_credit": "OEIS A363569 NAME and FORMULA (1), Paul D. Hanna, revision 2 and revision 20.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k = 1 has first possible nonzero degree 1 and larger k have shift at least k.",
+      "clause": "negative-terms",
+      "conclusion": "The second coefficient sum represents the negative-index part of the bilateral generating function.",
+      "definitions": "Factor i+x^(-k)=x^(-k)(1+i x^k) to obtain x^(2k²-k)((1+i x^k)^(2k))⁻¹.",
+      "dependencies": "Mathlib.RingTheory.PowerSeries.Inverse supplies the inverse over complex coefficients.",
+      "hypotheses": "k ≥ 1 ensures that the denominator has constant term one and its inverse is the formal series inverse.",
+      "nonvacuity": "At degree one the k=1 contribution is 1, while the positive contribution i² is -1.",
+      "quantifiers": "The negative indices are precisely j = -k for natural k ≥ 1.",
+      "scope_and_credit": "This is the negative half of the original A363569 formula (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=0 the first set is {0} and the second is empty, giving a(0)=1.",
+      "clause": "coefficient-bounds",
+      "conclusion": "All terms outside the finite ranges have coefficient zero at degree m.",
+      "definitions": "The positive term has factor X^j and the negative term has factor X^(2k²-k).",
+      "dependencies": "PowerSeries.coeff, Finset.range, Finset.Icc, and the support identity for X powers.",
+      "hypotheses": "For k ≥ 1, the shift 2k²-k ≥ k; both residual factors have only nonnegative degrees.",
+      "nonvacuity": "Arbitrary degree m has finitely many possibly contributing terms. The OEIS offset is 0,4.",
+      "quantifiers": "For every m ∈ ℕ, the first range is 0 through m and the second is Icc 1 m.",
+      "scope_and_credit": "The original sequence starts at degree zero; the finite extraction is an exact interpretation of its bilateral expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 gives a(2)=1. n=0 would give a(1)=0 rather than 1, so the source bound is essential.",
+      "clause": "dyadic-claim",
+      "conclusion": "For every such n, the degree-2^n coefficient is 1.",
+      "definitions": "The coefficient helper fixes Complex.I, and the right side is the complex numeral 1.",
+      "dependencies": "Lean 4.35.0 compiled the frozen target and pinned upstream theorem by definitional equality; axioms are propext, Classical.choice, Quot.sound.",
+      "hypotheses": "The only bound is n>0; the source also permits -i, which gives the same identity by the generic coefficient theorem.",
+      "nonvacuity": "n=1 satisfies the hypothesis; the independent check proves the universal statement and also handles -Complex.I.",
+      "quantifiers": "The exponent ranges over every positive integer, represented by a natural with 0 < n.",
+      "scope_and_credit": "Hanna, July 31 2023, revision 2. Issue #18665 credits the written proof to TrureTuring Claude Code orchestrator (Opus 5.5). Loning introduced the Lean proof in commit 4ed81786a40baffd285ff1aceb0664bf9eca54f2. The separately registered prime question is CA24.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c4fe9bedf6998b66b5dea7c4068a475e56eda371a2b88b6e0204998974f033b",
+  "repository": "lean4human/L4H-20261208-042912-CA23-HannaA363569PowerOfTwoCoefficientFormula",
+  "reviewer_operation": "site-review-x5neFbxAJHo9WeMdX4j3T6Dir7CkBwOALYqe6VMyXRc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The live OEIS internal entry and revision history show that revision 2 introduced both conjectures and the defining bilateral series. Revision 20 preserves the first conjecture and the same defining series. The plus-sign generating function, the zero summand, both halves of the integer index range, the complex domain and the strict positive exponent are all represented in the frozen manuscript and actual Target.lean. The separately registered prime-index formula and six sibling formulas use different parameter values or index ranges. The fresh catalog scan read 174 public records across 4 pages and 200 administrator records across 10 pages to the final cursors. The only equivalent record is the current CA23 publication. The fixed upstream declaration proves the entire target, with its defining coefficient equal at every natural degree. Independent Lean compilation established the equivalence and verified the full proof with only the three standard axioms. The broader upstream four-slot audit issue #19885 remains open; this review checks this precise source-to-target correspondence.",
+  "source_digest": "eeba16ffcdeea8d8622c75fee812af3c117f7639759e5280866de37a2ea4fa32",
+  "target_id": "proposition"
+}

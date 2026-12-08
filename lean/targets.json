@@ -24,6 +24,30 @@
           "value": "在 2 的正整数次幂对应的次数，正指标与负指标的系数贡献成对抵消，余下的系数为 1。"
         }
       },
+      "review": {
+        "boundary_cases": "The m=0 coefficient is 1, n=0 gives a(1)=0, and n=1 gives a(2)=1. Both choices of square root of -1 satisfy the identity.",
+        "correspondence": {
+          "conclusion": "The complex coefficient at degree 2^n equals 1.",
+          "correspondence": "The English and Chinese publication statements match the OEIS formula and domain. The frozen Lean definition agrees at all natural degrees with the upstream definition by rfl, and the target agrees with the upstream claim by Iff.rfl.",
+          "definitions": "The coefficient of the bilateral series at degree m is the sum of the polynomial half and the formally inverted negative half. Both are finite at every degree. The parameter is Complex.I.",
+          "hypotheses": "All positive integer exponents n, with coefficient degrees in ℕ and values in ℂ.",
+          "reviewer": "site-review-x5neFbxAJHo9WeMdX4j3T6Dir7CkBwOALYqe6VMyXRc",
+          "scope": "Complete first A363569 conjecture. A363569 prime-index identity is a separate subquestion (CA24); A363558, A363559 and A363561 use parameters 2, 3 and √2 respectively and have their own dyadic and prime formulas.",
+          "source_statement": "OEIS A363569 revision 2 by Paul D. Hanna (2023-07-31 13:42:36 EDT), NAME, OFFSET 0,4, FORMULA (1) and “a(2^n) = 1 for n > 0 (conjecture).” The clause is retained in revision 20. Source: https://oeis.org/A363569/internal; revision history: https://oeis.org/history?seq=A363569&start=10."
+        },
+        "dependencies": "Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The target imports Mathlib.RingTheory.PowerSeries.Inverse and Mathlib.Analysis.Complex.Basic. The solution imports D5.S1.Recurrence.HannaBilateral.OeisA363569PowerOfTwo at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+        "domains": "Integer summation indices, natural coefficient degree m and positive natural exponent n, complex formal power series.",
+        "evidence": {
+          "audit_sha256": "75e4c105c0208ef8fda5d4dd1ac7fb13a6d801a2646e4268d899190f2d1e1cd9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7c4fe9bedf6998b66b5dea7c4068a475e56eda371a2b88b6e0204998974f033b"
+        },
+        "nonvacuity": "n=1 is admissible and the target defines its coefficient directly. No extra assumption on the coefficient or on analytic convergence is needed.",
+        "preparer": "site-publication-13d73eeabe8e2662cffbcce64c76957cf02cecba",
+        "reviewer": "site-review-x5neFbxAJHo9WeMdX4j3T6Dir7CkBwOALYqe6VMyXRc",
+        "source_sha256": "eeba16ffcdeea8d8622c75fee812af3c117f7639759e5280866de37a2ea4fa32",
+        "target_digest": "f7df423fe1a4d8815d2c65c4b45b674a995706706437a3ce228cd34428ceeca3"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "13d73eeabe8e2662cffbcce64c76957cf02cecba",
         "sha256": "eeba16ffcdeea8d8622c75fee812af3c117f7639759e5280866de37a2ea4fa32"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f7df423fe1a4d8815d2c65c4b45b674a995706706437a3ce228cd34428ceeca3"
     }
   }

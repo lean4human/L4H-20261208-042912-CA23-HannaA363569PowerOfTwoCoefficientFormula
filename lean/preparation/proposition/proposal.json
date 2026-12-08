@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $j\\ge 0$ use the indicated polynomial, with the $j=0$ term equal to $1$.",
+      "id": "positive-terms",
+      "lean_fragment": "coeff m ((X : ℂ⟦X⟧) ^ j * (C Complex.I + X ^ j) ^ (2 * j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $j=-k$ with $k\\ge 1$, the summand is\n$$\nx^{2k^2-k}\\big((1+i x^k)^{2k}\\big)^{-1}.\n$$",
+      "id": "negative-terms",
+      "lean_fragment": "coeff m ((X : ℂ⟦X⟧) ^ (2 * k ^ 2 - k) *\n      ((1 + C Complex.I * X ^ k) ^ (2 * k))⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At degree $m$ only $0\\le j\\le m$ and $1\\le k\\le m$ need to be summed.",
+      "id": "coefficient-bounds",
+      "lean_fragment": "Finset.range (m + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n\\ge 1$,\n$$\na(2^n)=1.\n$$",
+      "id": "dyadic-claim",
+      "lean_fragment": "∀ n : ℕ, 0 < n → a363569Coeff (2 ^ n) = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-13d73eeabe8e2662cffbcce64c76957cf02cecba",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target defines the coefficient over complex formal power series using finite sums, then states the full dyadic identity. The independently compiled TrureTuring theorem proves the universal formula.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A363569 revision 2 on July 31, 2023. TrureTuring issue #18665 credits the written proof to the Claude Code orchestrator (Opus 5.5), posted by ElonSG. Loning introduced the formalization in commit 4ed81786a40baffd285ff1aceb0664bf9eca54f2.",
+      "motivation": "The coefficients of Hanna’s bilateral generating function have a simple value at every positive power of two. Pairing contributions from positive and negative indices explains this equality.",
+      "statement": "Let $i$ be the imaginary unit. For every integer $m\\ge 0$, let $a(m)=[x^m]A(x)$, with the bilateral generating function\n$$\nA(x)=\\sum_{j\\in\\mathbb Z}x^j(i+x^j)^{2j}.\n$$\nInterpret the sum coefficientwise in $\\mathbb C[[x]]$. For $j\\ge 0$ use the indicated polynomial, with the $j=0$ term equal to $1$. For $j=-k$ with $k\\ge 1$, the summand is\n$$\nx^{2k^2-k}\\big((1+i x^k)^{2k}\\big)^{-1}.\n$$\nThe denominator has constant term $1$, so the inverse is a formal power series. At degree $m$ only $0\\le j\\le m$ and $1\\le k\\le m$ need to be summed.\n\nProve that for every integer $n\\ge 1$,\n$$\na(2^n)=1.\n$$",
+      "title": "Hanna's A363569 power-of-two coefficient formula"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 题面以复数形式幂级数的有限系数和定义数列，并完整陈述二次幂等式。独立编译的 TrureTuring 定理验证了该全称命题。",
+      "credit": "Paul D. Hanna 于 2023 年 7 月 31 日在 OEIS A363569 第 2 版提出猜想。TrureTuring 第 18665 号议题将书面证明归功于 Claude Code 编排器（Opus 5.5），由 ElonSG 发布。Loning 在提交 4ed81786a40baffd285ff1aceb0664bf9eca54f2 中引入形式化证明。",
+      "motivation": "Hanna 的双边生成函数在 2 的正整数次幂处的系数均为 1，正负指标的约数配对解释了该公式。",
+      "statement": "设 $i$ 为虚数单位。对每个非负整数 $m$，定义 $a(m)=[x^m]A(x)$，其中双边生成函数为\n$$\nA(x)=\\sum_{j\\in\\mathbb Z}x^j(i+x^j)^{2j}.\n$$\n在 $\\mathbb C[[x]]$ 中逐系数解释该和。$j\\ge 0$ 时，使用原式中的多项式项，其中 $j=0$ 的项为 $1$。$j=-k$ 且 $k\\ge 1$ 时，该项化为\n$$\nx^{2k^2-k}\\big((1+i x^k)^{2k}\\big)^{-1}.\n$$\n分母的常数项为 $1$，因此它有形式幂级数逆元。求 $m$ 次系数时，只需累加 $0\\le j\\le m$ 和 $1\\le k\\le m$ 的相应系数。\n\n证明对每个正整数 $n$，均有\n$$\na(2^n)=1.\n$$",
+      "title": "Hanna 的 OEIS A363569 在 2 的幂处的系数公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-042912-CA23-HannaA363569PowerOfTwoCoefficientFormula",
+  "review_scope": {
+    "boundary_cases": "The m=0 coefficient is 1, n=0 gives a(1)=0, and n=1 gives a(2)=1. Both choices of square root of -1 satisfy the identity.",
+    "correspondence": {
+      "conclusion": "The complex coefficient at degree 2^n equals 1.",
+      "correspondence": "The English and Chinese publication statements match the OEIS formula and domain. The frozen Lean definition agrees at all natural degrees with the upstream definition by rfl, and the target agrees with the upstream claim by Iff.rfl.",
+      "definitions": "The coefficient of the bilateral series at degree m is the sum of the polynomial half and the formally inverted negative half. Both are finite at every degree. The parameter is Complex.I.",
+      "hypotheses": "All positive integer exponents n, with coefficient degrees in ℕ and values in ℂ.",
+      "reviewer": "site-review-x5neFbxAJHo9WeMdX4j3T6Dir7CkBwOALYqe6VMyXRc",
+      "scope": "Complete first A363569 conjecture. A363569 prime-index identity is a separate subquestion (CA24); A363558, A363559 and A363561 use parameters 2, 3 and √2 respectively and have their own dyadic and prime formulas.",
+      "source_statement": "OEIS A363569 revision 2 by Paul D. Hanna (2023-07-31 13:42:36 EDT), NAME, OFFSET 0,4, FORMULA (1) and “a(2^n) = 1 for n > 0 (conjecture).” The clause is retained in revision 20. Source: https://oeis.org/A363569/internal; revision history: https://oeis.org/history?seq=A363569&start=10."
+    },
+    "dependencies": "Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The target imports Mathlib.RingTheory.PowerSeries.Inverse and Mathlib.Analysis.Complex.Basic. The solution imports D5.S1.Recurrence.HannaBilateral.OeisA363569PowerOfTwo at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+    "domains": "Integer summation indices, natural coefficient degree m and positive natural exponent n, complex formal power series.",
+    "nonvacuity": "n=1 is admissible and the target defines its coefficient directly. No extra assumption on the coefficient or on analytic convergence is needed.",
+    "preparer": "site-publication-13d73eeabe8e2662cffbcce64c76957cf02cecba",
+    "reviewer": "site-review-x5neFbxAJHo9WeMdX4j3T6Dir7CkBwOALYqe6VMyXRc",
+    "source_sha256": "eeba16ffcdeea8d8622c75fee812af3c117f7639759e5280866de37a2ea4fa32",
+    "target_digest": "f7df423fe1a4d8815d2c65c4b45b674a995706706437a3ce228cd34428ceeca3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A363569 revision 20, NAME (%N), OFFSET (%O), and the FORMULA (%F) clause “a(2^n) = 1 for n > 0 (conjecture).”",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture. The complete written proof is credited in TrureTuring issue #18665 to the project's Claude Code orchestrator (Opus 5.5), with the issue posted by @ElonSG. Loning’s TrureTuring formalization supplies D5.S1.Recurrence.HannaBilateral.OeisA363569PowerOfTwo.result at commit 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+    "revision": "13d73eeabe8e2662cffbcce64c76957cf02cecba",
+    "sha256": "eeba16ffcdeea8d8622c75fee812af3c117f7639759e5280866de37a2ea4fa32"
+  },
+  "source_digest": "eeba16ffcdeea8d8622c75fee812af3c117f7639759e5280866de37a2ea4fa32",
+  "sources": {
+    "README.md": {
+      "sha256": "eeba16ffcdeea8d8622c75fee812af3c117f7639759e5280866de37a2ea4fa32"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Inverse\nimport Mathlib.Analysis.Complex.Basic\n\nopen PowerSeries\n\n/-- The degree-m coefficient of Hanna's bilateral generating function for A363569. -/\nnoncomputable def a363569Coeff (m : ℕ) : ℂ :=\n  (∑ j ∈ Finset.range (m + 1),\n    coeff m ((X : ℂ⟦X⟧) ^ j * (C Complex.I + X ^ j) ^ (2 * j))) +\n  ∑ k ∈ Finset.Icc 1 m,\n    coeff m ((X : ℂ⟦X⟧) ^ (2 * k ^ 2 - k) *\n      ((1 + C Complex.I * X ^ k) ^ (2 * k))⁻¹)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → a363569Coeff (2 ^ n) = 1\n",
+    "state": "preparing",
+    "target_digest": "f7df423fe1a4d8815d2c65c4b45b674a995706706437a3ce228cd34428ceeca3"
+  },
+  "target_id": "proposition"
+}
