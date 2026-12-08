@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-042912-CA23-HannaA363569PowerOfTwoCoefficientFormula",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $i$ be the imaginary unit. For every integer $m\\ge 0$, let $a(m)=[x^m]A(x)$, with the bilateral generating function\n$$\nA(x)=\\sum_{j\\in\\mathbb Z}x^j(i+x^j)^{2j}.\n$$\nInterpret the sum coefficientwise in $\\mathbb C[[x]]$. For $j\\ge 0$ use the indicated polynomial, with the $j=0$ term equal to $1$. For $j=-k$ with $k\\ge 1$, the summand is\n$$\nx^{2k^2-k}\\big((1+i x^k)^{2k}\\big)^{-1}.\n$$\nThe denominator has constant term $1$, so the inverse is a formal power series. At degree $m$ only $0\\le j\\le m$ and $1\\le k\\le m$ need to be summed.\n\nProve that for every integer $n\\ge 1$,\n$$\na(2^n)=1.\n$$",
+          "title": "Hanna's A363569 power-of-two coefficient formula",
+          "value": "At positive powers of two, complementary positive and negative summands cancel coefficientwise, leaving a coefficient equal to one."
+        },
+        "zh": {
+          "statement": "设 $i$ 为虚数单位。对每个非负整数 $m$，定义 $a(m)=[x^m]A(x)$，其中双边生成函数为\n$$\nA(x)=\\sum_{j\\in\\mathbb Z}x^j(i+x^j)^{2j}.\n$$\n在 $\\mathbb C[[x]]$ 中逐系数解释该和。$j\\ge 0$ 时，使用原式中的多项式项，其中 $j=0$ 的项为 $1$。$j=-k$ 且 $k\\ge 1$ 时，该项化为\n$$\nx^{2k^2-k}\\big((1+i x^k)^{2k}\\big)^{-1}.\n$$\n分母的常数项为 $1$，因此它有形式幂级数逆元。求 $m$ 次系数时，只需累加 $0\\le j\\le m$ 和 $1\\le k\\le m$ 的相应系数。\n\n证明对每个正整数 $n$，均有\n$$\na(2^n)=1.\n$$",
+          "title": "Hanna 的 OEIS A363569 在 2 的幂处的系数公式",
+          "value": "在 2 的正整数次幂对应的次数，正指标与负指标的系数贡献成对抵消，余下的系数为 1。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A363569 revision 20, NAME (%N), OFFSET (%O), and the FORMULA (%F) clause “a(2^n) = 1 for n > 0 (conjecture).”",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the conjecture. The complete written proof is credited in TrureTuring issue #18665 to the project's Claude Code orchestrator (Opus 5.5), with the issue posted by @ElonSG. Loning’s TrureTuring formalization supplies D5.S1.Recurrence.HannaBilateral.OeisA363569PowerOfTwo.result at commit 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+        "revision": "13d73eeabe8e2662cffbcce64c76957cf02cecba",
+        "sha256": "eeba16ffcdeea8d8622c75fee812af3c117f7639759e5280866de37a2ea4fa32"
+      },
+      "state": "preparing",
+      "target_digest": "f7df423fe1a4d8815d2c65c4b45b674a995706706437a3ce228cd34428ceeca3"
+    }
+  }
 }
